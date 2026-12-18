@@ -209,6 +209,12 @@ button:not(:disabled):active, button:not(:disabled).tap {
     .container {
         flex-direction: column;
     }
+    
+    #cursorLabel,
+    #cursorLabel2 {
+        white-space: normal!important;
+        overflow-wrap: break-word!important;
+    }
 
     main {
         position: sticky;
