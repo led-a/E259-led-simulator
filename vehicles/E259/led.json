@@ -1303,7 +1303,7 @@
       "name": "アニメーション",
       "items": [
         {
-          "id": "animation",
+          "id": "animation2",
           "view": {
             "normal": {
               "1": {
@@ -1460,7 +1460,7 @@
           }
         },
         {
-          "id": "animation2",
+          "id": "animation",
           "view": {
             "normal": {
               "1": {
