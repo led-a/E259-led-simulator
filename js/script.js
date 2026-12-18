@@ -1319,27 +1319,30 @@ const destinationButtons = document.getElementById("destinationButtons");
 const carNumberButtons = document.getElementById("carNumberButtons");
 const cursorLabel = document.getElementById("cursorLabel");
 const cursorLabel2 = document.getElementById("cursorLabel2");
+const cursorLabel3 = document.getElementById("cursorLabel3");
 
 destinationButtons.addEventListener("mouseenter", (event) => {
     if (event.target.tagName === "BUTTON" && event.target.disabled) {
-        cursorLabel.style.display = "block";
-    }
-}, true);
-carNumberButtons.addEventListener("mouseenter", (event) => {
-    if (event.target.tagName === "BUTTON" && event.target.disabled) {
-        cursorLabel2.style.display = "block";
+        const isOdawara = event.target.textContent.trim() === "小田原";
+        (isOdawara ? cursorLabel3 : cursorLabel).style.display = "block";
     }
 }, true);
 
 destinationButtons.addEventListener("mousemove", (event) => {
     if (event.target.tagName !== "BUTTON" || !event.target.disabled) {
         cursorLabel.style.display = "none";
+        cursorLabel3.style.display = "none";
         return;
     }
 
-    cursorLabel.style.display = "block";
-    cursorLabel.style.left = `${event.clientX + 12}px`;
-    cursorLabel.style.top = `${event.clientY - 30}px`;
+    const isOdawara = event.target.textContent.trim() === "小田原";
+    const label = isOdawara ? cursorLabel3 : cursorLabel;
+
+    cursorLabel.style.display = isOdawara ? "none" : "block";
+    cursorLabel3.style.display = isOdawara ? "block" : "none";
+
+    label.style.left = `${event.clientX + 12}px`;
+    label.style.top = `${event.clientY - 30}px`;
 });
 carNumberButtons.addEventListener("mousemove", (event) => {
     if (event.target.tagName !== "BUTTON" || !event.target.disabled) {

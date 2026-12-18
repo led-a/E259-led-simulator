@@ -100,7 +100,9 @@ button:not(:disabled):active, button:not(:disabled).tap {
     box-shadow: -1px 1px 2px rgba(0,0,0,0.15);
 }
 
-#cursorLabel {
+#cursorLabel,
+#cursorLabel2,
+#cursorLabel3 {
     position: fixed;
     display: none;
     pointer-events: none;
@@ -108,19 +110,6 @@ button:not(:disabled):active, button:not(:disabled).tap {
 
     padding: 5px 10px;
     background: #000000;
-    color: white;
-    font-size: 12px;
-    border-radius: 4px;
-    white-space: nowrap;
-}
-#cursorLabel2 {
-    position: fixed;
-    display: none;
-    pointer-events: none;
-    z-index: 99999;
-
-    padding: 5px 10px;
-    background: #333;
     color: white;
     font-size: 12px;
     border-radius: 4px;
@@ -208,12 +197,6 @@ button:not(:disabled):active, button:not(:disabled).tap {
 
     .container {
         flex-direction: column;
-    }
-    
-    #cursorLabel,
-    #cursorLabel2 {
-        white-space: normal!important;
-        overflow-wrap: break-word!important;
     }
 
     main {
