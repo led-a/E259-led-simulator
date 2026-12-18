@@ -341,15 +341,22 @@ function createTypeButtons() {
                     render();
                     startRenderLoop();
                 }
-                if (!isSpecialType && (!isShiosai || previousDestinationId != "item_0033") && previousDestinationId != null && destinationId === null) {
+                const previousDestinationButton = previousDestinationId === null
+                    ? null
+                    : [...destinationButtons].find(destinationBtn =>
+                        destinationBtn.dataset.destinationId === previousDestinationId
+                    );
+                if (
+                    !isSpecialType &&
+                    previousDestinationId !== null &&
+                    destinationId === null &&
+                    previousDestinationButton &&
+                    !previousDestinationButton.disabled
+                ) {
                     destinationId = previousDestinationId;
                     const destinationName = getName("destination", destinationId);
-                    destinationButtons.forEach(destinationBtn => {
-                        if (destinationBtn.textContent.trim() === destinationName) {
-                            destinationBtn.classList.add("selected");
-                            destinationBtn.classList.remove("sub_selected");
-                        }
-                    });
+                    previousDestinationButton.classList.add("selected");
+                    previousDestinationButton.classList.remove("sub_selected");
                     const destinationLabel = document.getElementById("destination");
                     destinationLabel.textContent = "行先:" + destinationName;
                     previousDestinationId = null;
@@ -638,6 +645,7 @@ function createDestinationButtons() {
             if (group.name === "無表示" || group.id === "__ungrouped__") {
                 group.items.forEach(dest => {
                     const btn = document.createElement("button");
+                    btn.dataset.destinationId = dest.id;
                     if (dest.id === destinationId) {
                         btn.classList.add("selected");
                     }
@@ -757,6 +765,7 @@ function createDestinationButtons() {
             container.appendChild(groupContainer);
             group.items.forEach(dest => {
                 const btn = document.createElement("button");
+                    btn.dataset.destinationId = dest.id;
                 if (dest.id === destinationId) {
                     btn.classList.add("selected");
                 }
@@ -868,6 +877,7 @@ function createDestinationButtons() {
         const category = getCategory("destination");
         category?.items.forEach(dest => {
             const btn = document.createElement("button");
+            btn.dataset.destinationId = dest.id;
             if (dest.id === destinationId) {
                 btn.classList.add("selected");
             }
