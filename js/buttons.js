@@ -363,7 +363,7 @@ function createTypeButtons() {
                     render();
                     startRenderLoop();
                 }
-                if (label != "回送" && previousCarNumberId != null && destinationId === null) {
+                if (label !== "回送" && previousCarNumberId !== null) {
                     carNumberId = previousCarNumberId;
                     const carNumberName = getName("carNumber", carNumberId);
                     carNumberButtons.forEach(carNumberBtn => {
@@ -1852,7 +1852,7 @@ function setupVehicleUI() {
         render();
         startRenderLoop();
     }
-    if (label != "回送" && previousCarNumberId != null && destinationId === null) {
+    if (label !== "回送" && previousCarNumberId !== null) {
         carNumberId = previousCarNumberId;
         const carNumberName = getName("carNumber", carNumberId);
         carNumberButtons.forEach(carNumberBtn => {
