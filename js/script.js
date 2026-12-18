@@ -1355,8 +1355,18 @@ carNumberButtons.addEventListener("mousemove", (event) => {
     cursorLabel2.style.top = `${event.clientY - 30}px`;
 });
 
+function hideCursorLabels() {
+    cursorLabel.style.display = "none";
+    cursorLabel2.style.display = "none";
+    cursorLabel3.style.display = "none";
+}
+
+// 画面のほかの場所をタップ・クリックしたらツールチップを閉じる
+document.addEventListener("pointerdown", hideCursorLabels, true);
+
 destinationButtons.addEventListener("mouseleave", () => {
     cursorLabel.style.display = "none";
+    cursorLabel3.style.display = "none";
 });
 carNumberButtons.addEventListener("mouseleave", () => {
     cursorLabel2.style.display = "none";
