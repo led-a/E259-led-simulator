@@ -378,9 +378,15 @@ button:not(:disabled):active, button:not(:disabled).tap {
         --mobile-main-height: clamp(120px, calc(24.9vw + 42px), 160px);
     }
 
+    body {
+        padding-top: var(--mobile-header-height);
+    }
+
     header {
-        position: sticky;
+        position: fixed;
         top: 0;
+        right: 0;
+        left: 0;
         z-index: 30;
         box-sizing: border-box;
         display: block;
@@ -391,6 +397,32 @@ button:not(:disabled):active, button:not(:disabled).tap {
         padding: 4px 12px;
         overflow: hidden;
         background: #fff;
+    }
+
+    /* 読み込み中もレイアウトを押し下げず、画面中央に重ねて表示 */
+    #loading {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.78);
+        color: #222;
+        font-size: 16px;
+        font-weight: 600;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #loading.loading-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
     }
 
     header h1 {
