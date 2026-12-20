@@ -24,6 +24,22 @@ function createTypeButtons() {
         if (config.setSwitchingTime) {
             setTimeSetting();
         }
+        // 種別なしに戻したら、種別による行先ボタンの無効化を解除する。
+        const destinationButtons = document.querySelectorAll("#destinationButtons button");
+        destinationButtons.forEach(destinationBtn => {
+            destinationBtn.disabled = false;
+        });
+        // 制限ツールチップも閉じる。
+        const cursorLabel = document.getElementById("cursorLabel");
+        const cursorLabel3 = document.getElementById("cursorLabel3");
+        if (cursorLabel) {
+            cursorLabel.textContent = "";
+            cursorLabel.style.display = "none";
+        }
+        if (cursorLabel3) {
+            cursorLabel3.textContent = "";
+            cursorLabel3.style.display = "none";
+        }
         startRenderLoop();
     });
     container.appendChild(normalBtn);
