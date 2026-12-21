@@ -40,6 +40,23 @@ function createTypeButtons() {
             cursorLabel3.textContent = "";
             cursorLabel3.style.display = "none";
         }
+        const subSelectedDestination = document.querySelector("#destinationButtons button.sub_selected");
+        const restoreDestinationId = previousDestinationId;
+        if (subSelectedDestination) subSelectedDestination.classList.remove("sub_selected");
+        if (restoreDestinationId != null) {
+            const restoreButton = [...destinationButtons].find(button =>
+                button.dataset.destinationId === String(restoreDestinationId)
+            );
+            if (restoreButton) {
+                destinationId = restoreDestinationId;
+                restoreButton.classList.remove("sub_selected");
+                restoreButton.classList.add("selected");
+                const destinationLabel = document.getElementById("destination");
+                if (destinationLabel) destinationLabel.textContent = "行先:" + getName("destination", destinationId);
+                previousDestinationId = null;
+            }
+        }
+        render();
         startRenderLoop();
     });
     container.appendChild(normalBtn);
