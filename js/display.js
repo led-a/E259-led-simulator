@@ -66,11 +66,13 @@ function drawType(type, matrix) {
     const typeHasNormal3 = hasTypeNormal3(type);
     const typeHasNormal4 = hasTypeNormal4(type);
     const typeHasNormal5 = hasTypeNormal5(type);
+    const typeHasNormal6 = hasTypeNormal6(type);
     const destinationHasNormal = hasDestinationNormal(dest);
     const destinationHasNormal2 = hasDestinationNormal2(dest);
     const destinationHasNormal3 = hasDestinationNormal3(dest);
     const destinationHasNormal4 = hasDestinationNormal4(dest);
     const destinationHasNormal5 = hasDestinationNormal5(dest);
+    const destinationHasNormal6 = hasDestinationNormal6(dest);
 
     if (destinationId != null) {
         if (typeHasNormal && destinationHasNormal) {
@@ -83,6 +85,8 @@ function drawType(type, matrix) {
             view = "normal3";
         } else if (typeHasNormal5 && destinationHasNormal5) {
             view = "normal5";
+        } else if (typeHasNormal6 && destinationHasNormal6) {
+            view = "normal6";
         }
     } else {
         if (typeHasNormal) {
@@ -95,6 +99,8 @@ function drawType(type, matrix) {
             view = "normal3";
         } else if (typeHasNormal5) {
             view = "normal5";
+        } else if (typeHasNormal6) {
+            view = "normal6";
         }
     }
     if (showNext === true) {
@@ -141,6 +147,12 @@ function drawType(type, matrix) {
                 ?? type.view?.[view]?.ja
                 ?? type.view?.normal5?.[typeLang]
                 ?? type.view?.normal5?.ja;
+        } else if (typeHasNormal6) {
+            data =
+                type.view?.[view]?.[typeLang]
+                ?? type.view?.[view]?.ja
+                ?? type.view?.normal6?.[typeLang]
+                ?? type.view?.normal6?.ja;
         } else {
             data =
                 type.view?.[view]?.[typeLang]
@@ -180,6 +192,12 @@ function drawType(type, matrix) {
                     ?? type.view?.[view]?.ja
                     ?? type.view?.normal5?.[typeLang]
                     ?? type.view?.normal5?.ja;
+            } else if (typeHasNormal6) {
+                data =
+                    type.view?.[view]?.[typeLang]
+                    ?? type.view?.[view]?.ja
+                    ?? type.view?.normal6?.[typeLang]
+                    ?? type.view?.normal6?.ja;
             } else {
                 data =
                     type.view?.[view]?.[typeLang]
@@ -228,6 +246,14 @@ function drawType(type, matrix) {
                     ?? type.view?.normal5?.ja_en
                     ?? type.view?.normal5?.[typeLang]
                     ?? type.view?.normal5?.ja;
+            } else if (typeHasNormal6) {
+                data =
+                    type.view?.[view]?.ja_en
+                    ?? type.view?.[view]?.[typeLang]
+                    ?? type.view?.[view]?.ja
+                    ?? type.view?.normal6?.ja_en
+                    ?? type.view?.normal6?.[typeLang]
+                    ?? type.view?.normal6?.ja;
             } else {
                 data =
                     type.view?.[view]?.ja_en
@@ -309,10 +335,12 @@ function drawTypeSmall(type, matrix) {
     const typeHasNormal3 = hasTypeNormal3(type);
     const typeHasNormal4 = hasTypeNormal4(type);
     const typeHasNormal5 = hasTypeNormal5(type);
+    const typeHasNormal6 = hasTypeNormal6(type);
     const destinationHasNormal2 = hasDestinationNormal2(dest);
     const destinationHasNormal3 = hasDestinationNormal3(dest);
     const destinationHasNormal4 = hasDestinationNormal4(dest);
     const destinationHasNormal5 = hasDestinationNormal5(dest);
+    const destinationHasNormal6 = hasDestinationNormal6(dest);
 
 
     if (destinationId != null) {
@@ -324,6 +352,8 @@ function drawTypeSmall(type, matrix) {
             view = "normal3";
         } else if (typeHasNormal5 && destinationHasNormal5) {
             view = "normal5";
+        } else if (typeHasNormal6 && destinationHasNormal6) {
+            view = "normal6";
         }
     } else {
         if (typeHasNormal4) {
@@ -334,6 +364,8 @@ function drawTypeSmall(type, matrix) {
             view = "normal3";
         } else if (typeHasNormal5) {
             view = "normal5";
+        } else if (typeHasNormal6) {
+            view = "normal6";
         }
     }
 
@@ -354,7 +386,7 @@ function drawTypeSmall(type, matrix) {
     if (!data) return;
 
     const carNumber = getItem("carNumber", carNumberId)
-    if (view === "normal2" || view === "normal3" || view === "normal4" || view === "normal5") {
+    if (view === "normal2" || view === "normal3" || view === "normal4" || view === "normal5" || view === "normal6") {
         usedNormal = false;
     }
     if (usedNormal) {
@@ -380,11 +412,13 @@ function drawDestination(dest, matrix) {
     const typeHasNormal3 = hasTypeNormal3(type);
     const typeHasNormal4 = hasTypeNormal4(type);
     const typeHasNormal5 = hasTypeNormal5(type);
+    const typeHasNormal6 = hasTypeNormal6(type);
     const destinationHasNormal = hasDestinationNormal(dest);
     const destinationHasNormal2 = hasDestinationNormal2(dest);
     const destinationHasNormal3 = hasDestinationNormal3(dest);
     const destinationHasNormal4 = hasDestinationNormal4(dest);
     const destinationHasNormal5 = hasDestinationNormal5(dest);
+    const destinationHasNormal6 = hasDestinationNormal6(dest);
 
     if (typeId != null) {
         if (typeHasNormal && destinationHasNormal) {
@@ -397,6 +431,8 @@ function drawDestination(dest, matrix) {
             view = "normal4";
         } else if (typeHasNormal5 && destinationHasNormal5) {
             view = "normal5";
+        } else if (typeHasNormal6 && destinationHasNormal6) {
+            view = "normal6";
         }
     } else {
         if (destinationHasNormal) {
@@ -409,6 +445,8 @@ function drawDestination(dest, matrix) {
             view = "normal4";
         } else if (destinationHasNormal5) {
             view = "normal5";
+        } else if (destinationHasNormal6) {
+            view = "normal6";
         }
     }
 
@@ -419,7 +457,7 @@ function drawDestination(dest, matrix) {
     let data =
         dest.view?.[view]?.[lang]
         ?? dest.view?.[view]?.ja;
-        if (view === "normal" || view === "normal2" || view === "normal3" || view === "normal4" || view === "normal5") {
+        if (view === "normal" || view === "normal2" || view === "normal3" || view === "normal4" || view === "normal5" || view === "normal6") {
             usedNormal = true;
         }
 
@@ -434,22 +472,27 @@ function drawDestination(dest, matrix) {
             ?? dest.view?.normal4?.[lang]
             ?? dest.view?.normal4?.ja
             ?? dest.view?.normal5?.[lang]
-            ?? dest.view?.normal5?.ja;
+            ?? dest.view?.normal5?.ja
+            ?? dest.view?.normal6?.[lang]
+            ?? dest.view?.normal6?.ja;
         usedNormal = true;
     }
     const nullDestination = getItem("destination", "null_destination");
     if (typeId != null) {
-        if ((view !== "normal2" && !destinationHasNormal && destinationHasNormal2 && !destinationHasNormal3 && !destinationHasNormal4 && !destinationHasNormal5 || !destinationHasNormal2 && !typeHasNormal && typeHasNormal2 && !typeHasNormal3 && !typeHasNormal4 && !typeHasNormal5) && !config.isE259) {
+        if ((view !== "normal2" && !destinationHasNormal && destinationHasNormal2 && !destinationHasNormal3 && !destinationHasNormal4 && !destinationHasNormal5 && !destinationHasNormal6 || !destinationHasNormal2 && !typeHasNormal && typeHasNormal2 && !typeHasNormal3 && !typeHasNormal4 && !typeHasNormal5 && !typeHasNormal6) && !config.isE259) {
             data = nullDestination.view?.normal2?.ja;
         }
-        if ((view !== "normal3" && !destinationHasNormal && !destinationHasNormal2 && destinationHasNormal3 && !destinationHasNormal4 && !destinationHasNormal5 || !destinationHasNormal3 && !typeHasNormal && !typeHasNormal2 && typeHasNormal3 && !typeHasNormal4 && !typeHasNormal5) && !config.isE259) {
+        if ((view !== "normal3" && !destinationHasNormal && !destinationHasNormal2 && destinationHasNormal3 && !destinationHasNormal4 && !destinationHasNormal5 && !destinationHasNormal6 || !destinationHasNormal3 && !typeHasNormal && !typeHasNormal2 && typeHasNormal3 && !typeHasNormal4 && !typeHasNormal5 && !typeHasNormal6) && !config.isE259) {
             data = nullDestination.view?.normal3?.ja;
         }
-        if ((view !== "normal4" && !destinationHasNormal && !destinationHasNormal2 && !destinationHasNormal3 && destinationHasNormal4 && !destinationHasNormal5 || !destinationHasNormal4 && !typeHasNormal && !typeHasNormal2 && !typeHasNormal3 && typeHasNormal4 && !typeHasNormal5) && !config.isE259) {
+        if ((view !== "normal4" && !destinationHasNormal && !destinationHasNormal2 && !destinationHasNormal3 && destinationHasNormal4 && !destinationHasNormal5 && !destinationHasNormal6 || !destinationHasNormal4 && !typeHasNormal && !typeHasNormal2 && !typeHasNormal3 && typeHasNormal4 && !typeHasNormal5 && !typeHasNormal6) && !config.isE259) {
             data = nullDestination.view?.normal4?.ja;
         }
-        if ((view !== "normal5" && !destinationHasNormal && !destinationHasNormal2 && !destinationHasNormal3 && !destinationHasNormal4 && destinationHasNormal5 || !destinationHasNormal4 && !typeHasNormal && !typeHasNormal2 && !typeHasNormal3 && !typeHasNormal4 && typeHasNormal5) && !config.isE259) {
+        if ((view !== "normal5" && !destinationHasNormal && !destinationHasNormal2 && !destinationHasNormal3 && !destinationHasNormal4 && destinationHasNormal5 && !destinationHasNormal6 || !destinationHasNormal4 && !typeHasNormal && !typeHasNormal2 && !typeHasNormal3 && !typeHasNormal4 && typeHasNormal5 && !typeHasNormal6) && !config.isE259) {
             data = nullDestination.view?.normal5?.ja;
+        }
+        if ((view !== "normal6" && !destinationHasNormal && !destinationHasNormal2 && !destinationHasNormal3 && !destinationHasNormal4 && !destinationHasNormal5 && destinationHasNormal6 || !destinationHasNormal4 && !typeHasNormal && !typeHasNormal2 && !typeHasNormal3 && !typeHasNormal4 && !typeHasNormal5 && typeHasNormal6) && !config.isE259) {
+            data = nullDestination.view?.normal6?.ja;
         }
     }
 
@@ -461,7 +504,7 @@ function drawDestination(dest, matrix) {
     if (usedNormal) {
         if (config.destinationPosition === "normal") {
             if (!typeScroll) {
-                if (view !== "normal2" && !typeHasNormal && typeHasNormal2 && !typeHasNormal3 && !typeHasNormal4 && !typeHasNormal5 || view !== "normal3" && !typeHasNormal && !typeHasNormal2 && typeHasNormal3 && !typeHasNormal4 && !typeHasNormal5 || view !== "normal4" && !typeHasNormal && !typeHasNormal2 && !typeHasNormal3 && typeHasNormal4&& !typeHasNormal5 || view !== "normal5" && !typeHasNormal && !typeHasNormal2 && !typeHasNormal3 && !typeHasNormal4&& typeHasNormal5) {
+                if (view !== "normal2" && !typeHasNormal && typeHasNormal2 && !typeHasNormal3 && !typeHasNormal4 && !typeHasNormal5 && !typeHasNormal6 || view !== "normal3" && !typeHasNormal && !typeHasNormal2 && typeHasNormal3 && !typeHasNormal4 && !typeHasNormal5 && !typeHasNormal6 || view !== "normal4" && !typeHasNormal && !typeHasNormal2 && !typeHasNormal3 && typeHasNormal4 && !typeHasNormal5 && !typeHasNormal6 || view !== "normal5" && !typeHasNormal && !typeHasNormal2 && !typeHasNormal3 && !typeHasNormal4 && typeHasNormal5 && !typeHasNormal6 || view !== "normal6" && !typeHasNormal && !typeHasNormal2 && !typeHasNormal3 && !typeHasNormal4 && !typeHasNormal5 && typeHasNormal6) {
                     typewidth = getTypeWidth(nullType, usedNormal, view);
                 } else {
                     typewidth = getTypeWidth(type, usedNormal, view);
@@ -1093,7 +1136,7 @@ function isTypeFullScreen(type) {
     let hasNormal;
     let hasFull;
     if (typeScrollId === null) {
-        hasNormal = !!type.view.normal || !!type.view.normal2 || !!type.view.normal3 || !!type.view.normal4 || !!type.view.normal5 ||!!type.view.full_small;
+        hasNormal = !!type.view.normal || !!type.view.normal2 || !!type.view.normal3 || !!type.view.normal4 || !!type.view.normal5 || !!type.view.normal6 ||!!type.view.full_small;
         hasFull = !!type.view.full;
     } else {
         const typeScroll = getItem("type", typeScrollId);
@@ -1139,7 +1182,7 @@ function isDestinationFullScreen(dest) {
     let hasNormal;
     let hasFull;
     if (destinationScrollId === null) {
-        hasNormal = !!dest.view.normal || !!dest.view.normal2 || !!dest.view.normal3 || !!dest.view.normal4 || !!dest.view.normal5;
+        hasNormal = !!dest.view.normal || !!dest.view.normal2 || !!dest.view.normal3 || !!dest.view.normal4 || !!dest.view.normal5 || !!dest.view.normal6;
         hasFull = !!dest.view.full;
     } else {
         const destinationScroll = getItem("destination", destinationScrollId);
@@ -1248,7 +1291,8 @@ function hasEnglishType() {
         || !!type.view?.normal2?.en
         || !!type.view?.normal3?.en
         || !!type.view?.normal4?.en
-        || !!type.view?.normal5?.en;
+        || !!type.view?.normal5?.en
+        || !!type.view?.normal6?.en;
 }
 
 function hasEnglishDestination() {
@@ -1259,6 +1303,7 @@ function hasEnglishDestination() {
         || !!dest.view?.normal3?.en
         || !!dest.view?.normal4?.en
         || !!dest.view?.normal5?.en
+        || !!dest.view?.normal6?.en
         || !!dest.view?.full?.en
         || !!dest.view?.small?.en
         || !!dest.view?.full_small?.en;
@@ -1296,6 +1341,7 @@ function hasTypeInformation() {
         || !!type.view?.normal3?.information
         || !!type.view?.normal4?.information
         || !!type.view?.normal5?.information
+        || !!type.view?.normal6?.information
         || !!type.view?.full?.information
         || !!type.view?.full_small?.information;
 }
@@ -1308,6 +1354,7 @@ function hasTypeInformation2() {
         || !!type.view?.normal3?.information2
         || !!type.view?.normal4?.information2
         || !!type.view?.normal5?.information2
+        || !!type.view?.normal6?.information2
         || !!type.view?.full?.information2
         || !!type.view?.full_small?.information2;
 }
@@ -1342,6 +1389,12 @@ function hasTypeNormal5() {
     return !!type.view?.normal5;
 }
 
+function hasTypeNormal6() {
+    const type = getItem("type", typeId);
+    if (!type) return;
+    return !!type.view?.normal6;
+}
+
 function hasDestinationNormal() {
     const destination = getItem("destination", destinationId);
     if (!destination) return;
@@ -1370,6 +1423,12 @@ function hasDestinationNormal5() {
     const destination = getItem("destination", destinationId);
     if (!destination) return;
     return !!destination.view?.normal5;
+}
+
+function hasDestinationNormal6() {
+    const destination = getItem("destination", destinationId);
+    if (!destination) return;
+    return !!destination.view?.normal6;
 }
  
 function createScrollState() {

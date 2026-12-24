@@ -24,39 +24,6 @@ function createTypeButtons() {
         if (config.setSwitchingTime) {
             setTimeSetting();
         }
-        // 種別なしに戻したら、種別による行先ボタンの無効化を解除する。
-        const destinationButtons = document.querySelectorAll("#destinationButtons button");
-        destinationButtons.forEach(destinationBtn => {
-            destinationBtn.disabled = false;
-        });
-        // 制限ツールチップも閉じる。
-        const cursorLabel = document.getElementById("cursorLabel");
-        const cursorLabel3 = document.getElementById("cursorLabel3");
-        if (cursorLabel) {
-            cursorLabel.textContent = "";
-            cursorLabel.style.display = "none";
-        }
-        if (cursorLabel3) {
-            cursorLabel3.textContent = "";
-            cursorLabel3.style.display = "none";
-        }
-        const subSelectedDestination = document.querySelector("#destinationButtons button.sub_selected");
-        const restoreDestinationId = previousDestinationId;
-        if (subSelectedDestination) subSelectedDestination.classList.remove("sub_selected");
-        if (restoreDestinationId != null) {
-            const restoreButton = [...destinationButtons].find(button =>
-                button.dataset.destinationId === String(restoreDestinationId)
-            );
-            if (restoreButton) {
-                destinationId = restoreDestinationId;
-                restoreButton.classList.remove("sub_selected");
-                restoreButton.classList.add("selected");
-                const destinationLabel = document.getElementById("destination");
-                if (destinationLabel) destinationLabel.textContent = "行先:" + getName("destination", destinationId);
-                previousDestinationId = null;
-            }
-        }
-        render();
         startRenderLoop();
     });
     container.appendChild(normalBtn);
@@ -81,6 +48,8 @@ function createTypeButtons() {
                         item.view?.normal4?.en?.name ??
                         item.view?.normal5?.ja?.name ??
                         item.view?.normal5?.en?.name ??
+                        item.view?.normal6?.ja?.name ??
+                        item.view?.normal6?.en?.name ??
                         item.view?.full_small?.ja?.name ??
                         item.view?.full_small?.en?.name ??
                         item.name ??
@@ -195,6 +164,8 @@ function createTypeButtons() {
                     item.view?.normal4?.en?.name ??
                     item.view?.normal5?.ja?.name ??
                     item.view?.normal5?.en?.name ??
+                    item.view?.normal6?.ja?.name ??
+                    item.view?.normal6?.en?.name ??
                     item.view?.full_small?.ja?.name ??
                     item.view?.full_small?.en?.name ??
                     item.name ??
@@ -301,6 +272,8 @@ function createTypeButtons() {
                 item.view?.normal4?.en?.name ??
                 item.view?.normal5?.ja?.name ??
                 item.view?.normal5?.en?.name ??
+                item.view?.normal6?.ja?.name ??
+                item.view?.normal6?.en?.name ??
                 item.view?.full_small?.ja?.name ??
                 item.view?.full_small?.en?.name ??
                 item.name ??
@@ -697,6 +670,8 @@ function createDestinationButtons() {
                         dest.view?.normal4?.en?.name ??
                         dest.view?.normal5?.ja?.name ??
                         dest.view?.normal5?.en?.name ??
+                        dest.view?.normal6?.ja?.name ??
+                        dest.view?.normal6?.en?.name ??
                         dest.name ??
                         "no-name";
                     btn.textContent = label;
@@ -817,6 +792,8 @@ function createDestinationButtons() {
                     dest.view?.normal4?.en?.name ??
                     dest.view?.normal5?.ja?.name ??
                     dest.view?.normal5?.en?.name ??
+                    dest.view?.normal6?.ja?.name ??
+                    dest.view?.normal6?.en?.name ??
                     dest.name ??
                     "no-name";
                 btn.textContent = label;
@@ -929,6 +906,8 @@ function createDestinationButtons() {
                 dest.view?.normal4?.en?.name ??
                 dest.view?.normal5?.ja?.name ??
                 dest.view?.normal5?.en?.name ??
+                dest.view?.normal6?.ja?.name ??
+                dest.view?.normal6?.en?.name ??
                 dest.name ??
                 "no-name";
             btn.textContent = label;
@@ -1650,6 +1629,7 @@ function getName(items, itemId) {
         item.view?.normal3?.ja?.name ??
         item.view?.normal4?.ja?.name ??
         item.view?.normal5?.ja?.name ??
+        item.view?.normal6?.ja?.name ??
         item.view?.small?.ja?.name ??
         item.view?.full?.ja?.name ??
         item.view?.small1?.ja?.name ??
